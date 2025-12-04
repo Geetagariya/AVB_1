@@ -1,0 +1,468 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>   
+  <meta charset="UTF-8">   
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">   
+  <title>Digital Audio Video Book Project</title>   
+
+  <style>     
+    body {       
+      font-family: Arial, sans-serif;       
+      margin: 0;       
+      background: #f4f7fa;       
+      color: #333;     
+    }       
+    
+    /* Responsive */         
+    @media (max-width: 768px) {             
+      .header { flex-direction: column; text-align: center; }             
+      .logo-section { margin-bottom: 10px; }             
+      .center-title { font-size: 18px; }             
+      .nav-section { flex-direction: column; }         
+    }   
+
+    /* Header */         
+    .header
+     { display: flex; 
+      align-items: center; 
+      justify-content: space-between;
+       padding: 15px 30px;
+        background-color: #004080;
+         color: white; 
+        }          
+    .logo-section {
+       display: flex; 
+       align-items: center; 
+      }          
+    .logo-section img { 
+      width: 15%;
+       height: 10%;
+        object-fit: contain;
+         margin-right: 15px; 
+        }          
+    .college-text {
+       display: flex;
+        flex-direction: column; 
+        line-height: 1.2;
+       }          
+    .college-text .hindi {
+       font-size: 28px;
+        font-weight: bold;
+       }          
+    .college-text .english { font-size: 24px; }          
+
+    .center-title { width: 100%; overflow: hidden; background-color: #f9f9f9; padding: 10px 0; border-top: 2px solid #004080; border-bottom: 2px solid #004080; } 
+    .marquee { display: flex; width: max-content; animation: scroll 30s linear infinite; } 
+    .marquee span { margin-right: 80%; font-size: 24px; font-weight: bold; color: #004080; white-space: nowrap; } 
+    @keyframes scroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-200%); } }  
+
+    /* Navigation */         
+    .nav-section { 
+      display: flex;
+       justify-content: center;
+        background-color: #0066cc;
+       }          
+    .nav-section a { 
+      color: white;
+       text-decoration: none;
+        padding: 12px 25px; 
+        margin: 5px; 
+        background-color: #004080; 
+        border-radius: 5px; 
+        transition: 0.3s; 
+      }          
+    .nav-section a:hover {
+       background-color: #00264d;
+       }  
+
+
+       
+    .nav-section2 { 
+      display: flex;
+       justify-content: center;
+        background-color: #0066cc;
+       }          
+
+.nav-section2  {
+  color: red;                  /* Text ka color red */
+  text-shadow: 0 0 2px yellow; /* Outline yellow */
+  animation: blink 1s infinite; /* Blink effect */
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+
+
+
+
+
+       
+    /* Publisher Button Highlight */
+.nav-section a.publisher {
+  background-color: #0099ff;   /* halka blue */
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(0,153,255,0.7);
+  transition: 0.3s ease-in-out;
+}
+
+.nav-section a.publisher:hover {
+  background-color: #0066cc;   /* dark blue hover */
+  box-shadow: 0 0 15px rgba(0,153,255,1);
+}     
+
+
+
+    .intro { background: #ccdff3; color: rgb(3, 3, 3); text-align: center; padding: 25px 15px; }      
+    .intro h1 { margin: 0; font-size: 28px; }      
+    .intro p { font-size: 16px; margin-top: 8px; color: #050505; }          
+
+    .hero { text-align: center; padding: 50px 20px; background:#2c3e50; color: rgb(255, 255, 255); }      
+    .hero h2 { font-size: 32px; margin-bottom: 15px; }      
+    .hero p { font-size: 18px; max-width: 700px; margin: auto; }      
+
+    .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }      
+    .section { margin-bottom: 50px; }      
+    .section h2 { text-align: center; margin-bottom: 20px; color: #2c3e50; }      
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center;}      
+    .feature-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transition: transform 0.3s; }      
+    .feature-box:hover { transform: translateY(-10px); }        
+
+
+     .container2 { max-width: 590px; margin: 40px auto; padding: 0 20px; }   
+    .feature-box2 { background: white; padding: 20px;
+       border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transition: transform 0.3s; justify-content: center;}      
+    .feature-box2:hover { transform: translateY(-10px); }       
+
+
+
+
+
+    .brochure { background: #e1ecf8; padding: 2rem; border-radius: 8px; text-align: center; }      
+    .brochure p { margin-bottom: 1rem; } 
+    .btn { background: #004080; color: white; padding: 0.7rem 1.5rem; border: none; border-radius: 6px; text-decoration: none; font-weight: bold; cursor: pointer; display: inline-block; }      
+    .btn:hover { background: #0066cc; }      
+
+    .team ul { list-style: none; padding: 0; text-align: center; }      
+    .team ul li { margin: 0.5rem 0; font-size: 1.1rem; }                
+
+    /* Slideshow Styles */
+    .slideshow-container {
+      max-width: 1000px;
+      position: relative;
+      margin: 40px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .slides {
+      display: none;
+      width: 100%;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      transition: 0.3s;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+    }
+
+    .next { right: 0; border-radius: 3px 0 0 3px; }
+    .prev:hover, .next:hover { background-color: rgba(0,0,0,0.6); }
+
+    .dot-container {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 15px;
+      width: 15px;
+      margin: 5px 4px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .active, .dot:hover { background-color: #fff; }
+
+    /* Footer */     
+    footer { background: #004080; color: white; text-align: center; padding: 15px; }    
+
+
+
+
+  </style> 
+</head> 
+
+<body>     
+  <!-- Header -->     
+  <header class="header">         
+    <div class="logo-section">             
+      <img src="logo.png.jpg" alt="logo">             
+      <div class="college-text">                 
+        <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>                 
+        <span class="english">Government Polytechnic Nainital</span>             
+      </div>         
+    </div>              
+  </header>    
+
+  <div class="center-title">     
+    <div class="marquee">         
+      <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>     
+    </div> 
+  </div>       
+
+  <nav class="nav-section">         
+    <a href="book.html">Books</a>          
+    <a href="notes.html">Notes</a>        
+    <a href="videos.html">Videos</a>         
+    <a href="audios.html">Audios</a>         
+    <a href="faculty.html">Brochure</a>     
+         
+  <!-- Publisher Button -->
+  <a href="publisher.html" class="publisher">Reach us</a>      
+    <a href="contact.html">Contact</a>     
+  
+        </nav>
+
+
+  <section class="hero">
+    <img src="icons/play.png" alt="play" style="width: 150px;">     
+    <h2>Welcome to the Digital Learning Platform</h2>     
+    <p>Access your study materials, lectures, and resources in one place – including Books,Notes,Previous Year Papers, audio lectures, and video tutorials designed for your success.</p>   
+  </section>    
+
+  <!-- About Section -->   
+  <div class="container section">     
+    <h1 style="text-decoration: underline;font-family: 'Times New Roman', Times, serif;">About Our Project</h1>     
+    <p style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;">The <strong>Digital Audio Video Book Project</strong> is an innovative initiative by our college to make learning resources easily accessible to all students. This project aims to create a centralized digital platform where learners can find books, notes, recorded lectures, video tutorials, and other academic materials in one place.</p>   
+    <p style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;">With the help of this platform, students can download study materials, listen to subject-wise audio lectures, watch recorded sessions, and explore important references anytime and anywhere. The project also provides a detailed <em>college brochure</em> containing information about different departments, subjects offered, and resources available.</p>   
+    <p style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;">Our goal is to make education more interactive, engaging, and effective by combining traditional study methods with modern digital tools. This will not only help students in their regular studies but also prepare them for competitive exams and future careers.</p>  
+  </div>         
+
+  <!-- Features Section -->   
+  <div class="container section">     
+    <h1 style="text-align: center;">Key Features</h1>     
+    <div class="features">       
+      <div class="feature-box">          
+        <video autoplay loop muted playsinline width="140" height="140">     
+          <source src="icons/books.mp4" type="video/mp4">     
+        </video>         
+        <h3 style="color: #1e3799;"><a href="book.html" style="text-decoration:none; color:#1e3799;">Books & Notes</a></h3>         
+        <p>Download study materials and reference Books in PDF format.</p>       
+      </div>       
+      <div class="feature-box">         
+        <video autoplay loop muted playsinline width="140" height="140">     
+          <source src="icons/record.mp4" type="video/mp4">   
+        </video>         
+        <h3 style="color: #1e3799;"><a href="audios.html" style="text-decoration:none; color:#1e3799;">Audio Lectures</a></h3>         
+        <p>Listen to recorded lectures, motivational talks, and poems.</p>       
+      </div>       
+      <div class="feature-box">        
+        <video autoplay loop muted playsinline width="140" height="140">     
+          <source src="icons/video-player.mp4" type="video/mp4">   
+        </video>         
+        <h3 style="color: #1e3799;"><a href="videos.html" style="text-decoration:none; color:#1e3799;">Video Tutorials</a></h3>         
+        <p>Watch subject tutorials and recorded classroom lectures.</p>       
+      </div>        
+         
+      <div class="feature-box">        
+        <video autoplay loop muted playsinline width="140" height="140">     
+          <source src="icons/phone.mp4" type="video/mp4">   
+        </video>         
+        <h3 style="color: #1e3799;"><a href="contact.html" style="text-decoration:none; color:#1e3799;">Contact Us</a></h3>         
+        <p>Get in touch with us for queries, help, and support.</p>       
+      </div>  
+      
+    </div>
+    </div>
+
+
+    <div class="container2 section">        
+    <div class="features">       
+       <div class="feature-box2">        
+      <video autoplay loop muted playsinline width="140" height="140">     
+        <source src="icons/chat.mp4" type="video/mp4">   
+      </video>         
+      <h3 style="color: #1e3799;"><a href="publisher.html" style="text-decoration:none; color:#1e3799;">Reach us</a></h3>         
+      <p>Send your Articals,books,audios,videos and learning materials.</p>       
+    </div>  
+
+  
+    <div class="feature-box2">        
+      <video autoplay loop muted playsinline width="140" height="140">     
+        <source src="icons/notes.mp4" type="video/mp4">   
+      </video>         
+      <h3 style="color: #1e3799;"><a href="notes.html" style="text-decoration:none; color:#1e3799;">Notes</a></h3>         
+      <p>Access subject-wise concise notes for quick revision and exams.</p>       
+    </div>  
+
+    </div>
+    </div>
+
+   
+
+  <section class="brochure">  
+    <img src="icons/flyer2.png" alt="flyer2" style="width: 150px;">     
+    <h1>Brochure</h1>     
+    
+   <p style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;"> Our college brochure gives complete details about our experienced faculty, supportive office staff, and the wide range of courses we offer.</p>
+ <p style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;">It helps you understand our academic environment and facilities in a simple way.</p>
+    
+    <a href="faculty.html" class="btn">View Full Brochure</a>   
+  </section>     
+
+  <div class="intro">  
+    <div class="team">     
+      <h1 style="font-family: 'Times New Roman', Times, serif;">Digital Audio Video Book Project</h1>     
+      <p>Your smart study companion – anytime, anywhere</p>      
+
+      <h3 style="font-family: 'Times New Roman', Times, serif;">Our Project Team[Cosmic Tech]</h3>     
+      <ul style="font-size: larger;font-weight: 500;font-family: 'Times New Roman', Times, serif;">       
+        <li>Geeta Gariya</li>       
+        <li>Babita Gaurh</li>       
+        <li>Yati Katyura</li> 
+         <li>Sneha Bisht</li>          
+        <li>Aakansha Arya</li>       
+       <li>Saloni Rautela</li>     
+      </ul>     
+    </div> 
+  </div>      
+
+  <!-- Slideshow Section -->
+  <div class="slideshow-container">
+    <img class="slides" src="Gpbanner.jpg" alt="Gpbanner">
+    <img class="slides" src="Civil1.jpg" alt="Civil">
+    <img class="slides" src="Class.jpg" alt="Class">
+
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+  </div>
+
+  <div class="dot-container">
+    <span class="dot" onclick="currentSlide(1)"></span> 
+    <span class="dot" onclick="currentSlide(2)"></span> 
+    <span class="dot" onclick="currentSlide(3)"></span> 
+  </div>
+
+  <!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios2.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>   
+          <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>        
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb; ">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+  <!-- Slideshow Script -->
+  <script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+      let i;
+      let slides = document.getElementsByClassName("slides");
+      let dots = document.getElementsByClassName("dot");
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex-1].style.display = "block";  
+      dots[slideIndex-1].className += " active";
+      setTimeout(showSlides, 3000); // Change every 3 sec
+    }
+
+    function plusSlides(n) {
+      slideIndex += n-1;
+      showSlides();
+    }
+
+    function currentSlide(n) {
+      slideIndex = n-1;
+      showSlides();
+    }
+  </script>
+
+</body> 
+</html>

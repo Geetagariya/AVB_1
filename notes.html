@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes - Digital Audio Video Book</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f7fb;
+      color: #333;
+    }
+
+
+ /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background-color: #004080;
+            color: white;
+            
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-section img {
+            width: 15%;
+            height: 10%;
+            object-fit: contain;
+            margin-right: 15px;
+
+        }
+
+        .college-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .college-text .hindi {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .college-text .english {
+            font-size: 24px;
+        }
+
+       
+.center-title {
+    width: 100%;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    padding: 10px 0;
+    border-top: 2px solid #004080;
+    border-bottom: 2px solid #004080;
+}
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+.marquee span {
+    margin-right: 80%;
+    font-size: 24px;
+    font-weight: bold;
+    color: #004080;
+    white-space: nowrap;
+}
+@keyframes scroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-200%); }
+
+}
+
+/* Navigation buttons / handle section */
+        .nav-section {
+            display: flex;
+            justify-content: center;
+            background-color: #0066cc;
+        }
+
+        .nav-section a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 5px;
+            background-color: #004080;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-section a:hover {
+            background-color: #00264d;
+        }
+
+         /* Publisher Button Highlight */
+.nav-section a.publisher {
+  background-color: #0099ff;   /* halka blue */
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(0,153,255,0.7);
+  transition: 0.3s ease-in-out;
+}
+
+.nav-section a.publisher:hover {
+  background-color: #0066cc;   /* dark blue hover */
+  box-shadow: 0 0 15px rgba(0,153,255,1);
+}      
+
+
+    .intro {
+      background: #ccdff3;
+      color: rgb(3, 3, 3);
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .intro p {
+      font-size: 16px;
+      margin-top: 8px;
+      color: #050505;
+    }
+
+    
+    .hero {
+      background: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 5px 0 0;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .accordion {
+      background: #fff;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      padding: 15px 20px;
+      cursor: pointer;
+      background: #0077cc;
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header:hover {
+      background: #005fa3;
+    }
+
+    .accordion-header span {
+      font-weight: bold;
+    }
+
+    .accordion-content {
+      display: none;
+      background: #f9fcff;
+      padding: 15px 20px;
+    }
+
+    .accordion-content h3 {
+      margin-top: 10px;
+      color: #0055aa;
+      font-size: 16px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    .accordion-content ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .accordion-content ul li {
+      margin: 8px 0;
+    }
+
+    .accordion-content ul li a {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: 500;
+    }
+
+    .accordion-content ul li a:hover {
+      color: #ff6600;
+    }
+
+ 
+details {
+      margin: 15px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      background: #f1f1f1;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+      color: #1a3d7c;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+   
+   summary::before {
+  content: "📂";
+}
+details[open] summary::before {
+  content: "📖";
+}
+
+
+
+ .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      transition: 0.3s;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+    }
+
+    .next { right: 0; border-radius: 3px 0 0 3px; }
+    .prev:hover, .next:hover { background-color: rgba(0,0,0,0.6); }
+
+          
+ /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      
+    }
+
+    
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 22px;
+      }
+      .accordion-header {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+
+<!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <img src="logo.png.jpg" alt="logo">
+            <div class="college-text">
+                <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>
+                <span class="english">Government Polytechnic Nainital</span>
+            </div>
+        </div>
+        
+    </header>
+
+
+
+<div class="center-title">
+    <div class="marquee">
+        <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+        <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+        <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+    </div>
+</div>
+
+
+    <nav class="nav-section">
+      <a href="index.html">Home</a>
+        <a href="book.html">Books</a>
+       <a href="videos.html">Videos</a>
+        <a href="audios.html">Audios</a>
+        <a href="faculty.html">Brochure</a>
+         <!-- Publisher Button -->
+  <a href="publisher.html" class="publisher">Reach us</a>               
+    <a href="contact.html">Contact</a>     
+  </nav>
+       
+
+
+<section class="hero">
+    <h1>Notes & Previous Year Papers</h1>
+    <p>Download branch-wise notes and papers (PDF)</p>
+  </section>
+
+
+  <div class="container">
+
+
+
+<!-- first year -->
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>First Year</span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+        <h1 style="text-align: center;">1st Year Notes</h1>
+        <h2>SEMESTER-I</h2>
+    <details>
+      <summary>Applied chemistry -1</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/231_BASIC_ELECTRICAL_ENGG-min.pdf" download>Applied chemistry -1</a></li>
+         </ul>
+         </details>
+
+        
+
+      <details>
+      <summary>English Communication Skills</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/English-Learning-Material.pdf" download>English Communication Skills</a></li>
+          </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Applied Mathematics-1</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/ilovepdf_merged.pdf" download>Applied Mathematics-1</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Applied-Physics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/Applied-Physics-1.pdf" download>Applied-Physics</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Engineering-Graphics-1</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/Engineering-Graphics-1.pdf" download>Engineering-Graphics-1</a></li>
+</ul>
+      </details>
+
+      <details>
+      <summary>Computer Fundamental</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/first year/computer_fundamental.pdf" download>Computer Fundamental</a></li>
+          </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things</a></li>
+          <li><a href="PDF/exam_pdf/IT/Programming in C paper.pdf" download>Programming In C</a></li>
+          <li><a href="" download></a></li>
+          <li><a href="" download></a></li>
+          <li><a href="" download></a></li>
+          <li><a href="" download></a></li>
+          <li><a href="" download></a></li>
+        </ul>
+      </details>
+
+
+<h2>SEMESTER-II</h2>
+<details>
+      <summary>Applied chemistry -2</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/first year/Alloys_ 2nd Sem.pdf" download>Unit-01</a></li>
+         <li><a href="PDF/notes_pdf/first year/Non-Metallic Engineering Material_2nd Sem.pdf" download>Unit-02</a></li>
+         <li><a href="PDF/notes_pdf/first year/Electrochemistry _ 2nd Sem.pdf" download>Unit-03</a></li>
+         <li><a href="PDF/notes_pdf/first year/Lubricant & Lubrication _ 2nd Sem.pdf" download>Unit-04</a></li>
+         <li><a href="PDF/notes_pdf/first year/Metals_2nd Sem (V.V.I.).pdf" download>Unit-05</a></li>
+         <li><a href="PDF/notes_pdf/first year/water _2nd Sem.pdf" download>Unit-06</a></li>
+        </ul>
+      </details>
+
+ <details>
+      <summary>Applied Mathematics-2</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/first year/1589201381.pdf" download>Unit-01</a></li>
+         <li><a href="PDF/notes_pdf/first year/1589201665.pdf" download>Unit-02</a></li>
+         <li><a href="PDF/notes_pdf/first year/1589201397.pdf" download>Unit-03</a></li>
+         <li><a href="PDF/notes_pdf/first year/1589201414.pdf" download>Unit-04</a></li>
+         <li><a href="PDF/notes_pdf/first year/1589201625.pdf" download>Unit-05</a></li>
+          <li><a href="PDF/notes_pdf/first year/1589201428.pdf" download>Unit-06</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>English communication slkills II</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/first year/English communication slkills II.pdf" download>English communication slkills II</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>Applied Physics-2</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/first year/Applied Physics2- Notes.pdf" download>Applied Physics-2</a></li>  
+        </ul>
+      </details>
+
+      <details>
+      <summary>Environmental Science</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/first year/ENVIRONMENTAL-SCIENCE-1.pdf" download>Environmental Science</a></li>  
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Engineering Drawing-2</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/first year/Engineering Drawing 2.pdf" download>Engineering Drawing-2</a></li>  
+        </ul>
+      </details>
+
+       
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+</div>
+</div>
+
+ 
+
+
+    
+<!-- IT Branch -->
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Information Technology (IT)</span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+        <h1 style="text-align: center;">2nd Year Notes</h1>
+        <h2>SEMESTER-III</h2>
+    <details>
+      <summary>Internet Of Things</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/IOT.pdf" download>Internet Of Things(Unit 01-Unit 06)</a></li>
+         
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Programming In C</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/pic.pdf" download>Programming In C (Unit 01-Unit 13 )</a></li>
+          </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Operating System</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/os.pdf" download>Operating System(Unit 01-Unit 09)</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Digital Techniques</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/SM_3rd-Sem_Cse_Digital-Electronics (1).pdf" download>Digital Techniques(Unit 01-Unit 09)</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Data Communication</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/data communication .pdf" download>Data Communication(Unit 01-Unit 04)</a></li>
+            <li><a href="PDF/notes_pdf/IT/Computer Network Transport Layer.pdf" download>Data Communication(Unit 05)</a></li>
+          
+        </ul>
+      </details>
+
+      <details>
+      <summary>Office Application</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/office application .pdf" download>Office Application(Practical)</a></li>
+          </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things</a></li>
+          <li><a href="PDF/exam_pdf/IT/Programming in C paper.pdf" download>Programming In C</a></li>
+        </ul>
+      </details>
+
+
+
+<h2>SEMESTER-IV</h2>
+<details>
+      <summary>Data Structure Using C </summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/280_DS Complete.pdf" download>Data Structure Using C(Unit 01-unit 09)</a></li>
+        </ul>
+      </details>
+
+ <details>
+      <summary>Object Oriented Concepts</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/285_OOPS lecture notes Complete.pdf " download>Object Oriented Concepts(Unit 01-Unit 08)</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Internet & Web Technology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/iwt.pdf" download>Internet & Web Technology(Unit 01-Unit 04 )</a></li>
+          </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Computer Network Security</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/cns.pdf" download>Computer Network Security(Unit 01-Unit 05)</a></li>
+           </ul>
+      </details>
+
+
+      <details>
+      <summary>Relational DataBase Management System</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/rdbms.pdf" download>Relational DataBase Management System(Unit 01-Unit)</a></li>
+         </ul>
+      </details>
+
+      <details>
+      <summary>Computer System Organization & Architecture</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/IT/COMPUTER ORGANIZATION AND ARCHITECTURE.pdf" download>Computer System Organization & Architecture(Unit 01-Unit 07)</a></li>
+         </ul>
+      </details>
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/exam_pdf/IT/cns.pdf" download>Computer Network Security</a></li>
+          <li><a href="PDF/exam_pdf/IT/ds using c.pdf" download>Data Structure Using C</a></li>
+          <li><a href="PDF/exam_pdf/IT/csoa.pdf" download>Computer System Organization & Architecture</a></li>
+          <li><a href="PDF/exam_pdf/IT/iwt.pdf" download>Internet & Web Technology</a></li>
+          <li><a href="PDF/exam_pdf/IT/ooc.pdf" download>Object Oriented Concepts</a></li>
+          <li><a href="PDF/exam_pdf/IT/rdbms.pdf" download>Relational DataBase Management System</a></li>
+        </ul>
+      </details>
+
+
+
+ <h1 style="text-align: center;">3rd Year Notes</h1>      
+<h2>SEMESTER-V</h2>
+<details>
+      <summary>Java Programming</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/IT/Java Programming.pdf" download>Java Programming</a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary>Software Engineering</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/IT/Software Engineering.pdf" download>Software Engineering</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>Android application</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/IT/mobile application development digital notes(r18a1207).pdf" download>Android application</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>E-commerce</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/IT/387_P16MCE4A_2020051801071611.pdf" download>E-commerce</a></li>  
+        </ul>
+      </details>
+
+       
+
+
+
+
+
+    
+<h2>SEMESTER-VI</h2>
+<details>
+      <summary>Multimedia applications</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/IT/MMA_Mansi_Comp_2sem (1).pdf" download>Multimedia applications</a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary>Advance web programming</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/IT/AWP Unit 1 Chapter 1_14353.pdf" download>Advance web programming</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>Data mining and data warehousing</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/IT/lecture1428550844.pdf" download>Data mining and data warehousing</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>Dot-Net technology</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/IT/Dot-Net-Technologies-Notes-Ms-Poonam-Verma.pdf" download>Dot-Net technology</a></li>  
+        </ul>
+      </details>
+
+      
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/exam_pdf/IT/IT Paper (1).pdf" download>Previous Year Papers</a></li>  
+        </ul>
+      </details>
+
+ </div>
+    </div>
+
+
+
+
+
+
+
+    <!-- Electronic Branch -->
+    <div class="accordion">
+      <div class="accordion-header">
+        <span>Electronic Engineering </span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+         <h1 style="text-align: center;">2nd Year Notes</h1>
+        <h2>SEMESTER-III</h2>
+    <details>
+      <summary>Analog Electronics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/AnalogNotes.pdf" download>Analog Electronics</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Digltal Electronics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/18EC32_Notes_Unts_I-III-IV-V.pdf" download>Digltal Electronics</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Basic of c programming</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Lec-1c.pdf" download>Basic of C Programming</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Communication Engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/104351.pdf" download>Communication Engineering</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Basics of Electrical Engineering and Machinery</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/231_BASIC_ELECTRICAL_ENGG-min.pdf" download>Basics of Electrical Engineering and Machinery</a></li>
+        </ul>
+      </details>
+
+
+
+      
+    
+
+
+<h2>SEMESTER-IV</h2>
+<details>
+      <summary>Electronics Circuits</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/ELECTRONIC CIRCUIT ANALYSIS_30112018.pdf" download>Electronics Circuits</a></li>
+        </ul>
+      </details>
+
+
+
+ <details>
+      <summary>Network Filters And Transmission Lines</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Network Filter and Transmission Line (1).pdf" download>Network Filters And Transmission Lines</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Signal Sensing And Conditioning</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/sensor-and-signal-conditioning-2ed-ramon-pallas-areny.pdf" download>Singnal Sensing And Conditioning</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Microprocessor And Its Application</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/lecture1423813120.pdf" download>Microprocessor And Its Application</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Electronic Measuring Instruments</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/3rd-Sem_ETC_Electronics-Meaurement-Instrumentation_SM-1.pdf" download>Electronic Measuring Instruments(Unit 01- Unit 07)</a></li>
+        </ul>
+      </details>
+
+
+    
+
+
+
+
+<h1 style="text-align: center;">3rd Year Notes</h1>
+<h2>SEMESTER-V</h2>
+<details>
+      <summary>Control And Instrumentation</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Introduction to Control and  Instrumentation-R1.pdf" download>Control And Instrumentation</a></li>
+        </ul>
+      </details>
+
+      <details>
+       <summary>Enterpreneurship Development And Management</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/DIP-EE-6TH SEM-EDM (2).pdf" download>Enterpreneurship Development And Management</a></li>
+        </ul>
+      </details>
+
+
+    <details>
+       <summary>Electronocs Application In Industry</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/lecture1424354515.pdf" download>Electronocs Application In Industry</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+       <summary>RF Communication</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Wireless-communication-networks.pdf" download>RF Communication</a></li>
+        </ul>
+      </details>
+
+       
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/exam_pdf/electronics/exam.pdf" download>Preavious Paper</a></li> 
+        </ul>
+      </details>
+
+
+<h2>SEMESTER-VI</h2>
+<details>
+<summary>Employability Skills</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Employability_Skills10.pdf" download>Employability Skills</a></li>
+        </ul>
+      </details>
+
+      <details>
+       <summary>Microcontrollers And Embedded System</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/Notes.pdf" download>Microcontrollers And Embedded System</a></li>
+        </ul>
+      </details>
+
+      <details>
+       <summary>Mobile Communication</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/lecture1428730613 (1).pdf" download>Mobile Communication</a></li>
+        </ul>
+      </details>
+      
+
+      <details>
+ <summary>Optical Fiber Communication</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/BEC701  - fibre optic communication.pdf" download>Optical Fiber Communication</a></li>
+        </ul>
+      </details>
+
+      <details>
+    <summary>PLC & ITS Application</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electronic/1.1.2_EEE_2018_19_PLC-Prog-App.pdf" download>PLC & ITS Application</a></li>
+        </ul>
+      </details>
+
+
+
+ <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/exam_pdf/IT/" download>Internet Of Things</a></li>
+          <li><a href="PDF/exam_pdf/IT/" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+
+
+ </div>
+    </div>
+        
+
+
+
+
+
+
+
+
+
+    <!-- Mechanical Branch -->
+   <div class="accordion">
+      <div class="accordion-header">
+        <span>Mechanical Engineering </span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+         <h1 style="text-align: center;">2nd Year Notes</h1>
+        <h2>SEMESTER-III</h2>
+    <details>
+      <summary>Thermodynamics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/hand_written_notes_engineering_thermodynamics_compressed_1688708731.pdf" download>Thermodynamics</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Workshop Technology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Workshop Technology - I.pdf" download>Workshop Technology</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Applied Mechanics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Applied Mechanics.pdf" download>Applied Mechanics</a></li>
+        </ul>
+      </details>
+
+ <details>
+      <summary>Machine drawing</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Machine Drawing Digital Notes.pdf" download>Machine drawing</a></li>
+        </ul>
+      </details>
+
+
+       <details>
+      <summary>Basic electrical and electronics technology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/SEEA1101.pdf" download>Basic electrical and electronics technology</a></li>
+        </ul>
+      </details>
+
+
+       <details>
+      <summary>Material science and metlergy</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Metallurgy & Material Science.pdf" download>Material science and metlergy</a></li> 
+        </ul>
+      </details>
+      
+      
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things(Unit-01)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+
+
+<h2>SEMESTER-IV</h2>
+<details>
+      <summary> Applied thermal engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/ATE-D-20-03999_R1.pdf" download> Applied thermal engineering</a></li>
+      </details>
+
+
+ <details>
+      <summary>Automobile engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Automobile Engineering.pdf" download>Automobile engineering</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Hydraulics & hydraulic machines</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/hhm-notes.pdf" download>Hydraulics & hydraulic machines</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Metrology, instrumentation & control</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/lecture1620289351.pdf" download>Metrology, instrumentation & control</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Production technology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/3rd-Sem_Mech_Production-Technology_SM.pdf" download>Production technology</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Strength of materials</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/Strength of Materials.pdf" download>Strength of materials</a></li>
+        </ul>
+      </details>
+
+
+  
+
+
+
+
+
+<h1 style="text-align: center;">3rd Year Notes</h1>
+<h2>SEMESTER-V</h2>
+<details>
+      <summary>CNC machines & automation</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/ECONTENTS-OF-CNC.pdf" download>CNC machines & automation</a></li>
+      </details>
+
+
+<details>
+      <summary>Production management</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/lecture1429900757.pdf" download>Production management</a></li>
+      </details>
+
+      <details>
+      <summary>Dynamics of machine</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/01_02_2020_2078314921.pdf" download>Dynamics of machine</a></li>
+      </details>
+
+
+      <details>
+      <summary>Machine design</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/lecture1429901026.pdf" download>Machine design</a></li>
+      </details>
+
+      <details>
+      <summary>Maintenance engineering And Management</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/lecture1430512365.pdf" download>Maintenance engineering And Management</a></li>
+      </details>
+
+
+
+
+
+
+<h2>SEMESTER-VI</h2>
+
+      <details>
+      <summary>Entrepreneurship development and management</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/DIP-EE-6TH SEM-EDM (1).pdf" download>Entrepreneurship development and management</a></li>
+      </details>
+
+
+      <details>
+      <summary>Power plant engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/06_07_2021_1883044261.pdf" download>Power plant engineering</a></li>
+      </details>
+
+<details>
+      <summary>Refrigeration and air conditioning</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/5th-Sem_Mech_Refrigeration-Air-Conditioning_SM.pdf" download>Refrigeration and air conditioning</a></li>
+      </details>
+
+      <details>
+      <summary>Non conventional energy resources</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/lecture1428910296.pdf" download>Non conventional energy resources</a></li>
+      </details>
+
+
+      <details>
+      <summary>Employability Skills</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/mech/EmployabilitNew.pdf" download>Employability Skills</a></li>
+      </details>
+
+
+
+     <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Previous Year Paper</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+ 
+ </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- Electrical Branch -->
+<div class="accordion">
+      <div class="accordion-header">
+        <span>Electrical Engineering </span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+         <h1 style="text-align: center;">2nd Year Notes</h1>
+        <h2>SEMESTER-III</h2>
+    <details>
+      <summary>Electrical and electronics engineering materials</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/lecture1426861925.pdf" download>Electrical and electronics engineering materials</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Electrical measurements and measuring instruments</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/lecture1423813026.pdf" download>Electrical measurements and measuring instruments</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Electronic devices and circuits</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/edc-notes-final.pdf" download>Electronic devices and circuits</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Fundamentals of electrical engineering</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/231_BASIC_ELECTRICAL_ENGG-min.pdf" download>Fundamentals of electrical engineering</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Fundamentals of mechanical and civil engineering</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/DC-Machines-Transformers.pdf" download>Fundamentals of mechanical and civil engineering</a></li>
+          
+        </ul>
+      </details>
+
+      
+
+
+
+
+<h2>SEMESTER-IV</h2>
+<details>
+      <summary>Electrical engineering design and drawing</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/DIP-EE-4TH SEM-EEDD.pdf" download>Electrical engineering design and drawing</a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary>D.C machines and transformers</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/DC-Machines-Transformers2.pdf" download>D.C machines and transformers</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>Digital electronics and microprocessors</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/Digital-Electronics-and-Microprocessors-min.pdf" download>Digital electronics and microprocessors</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>Electrical circuits and analysis</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/ELECTRICAL CIRCUIT ANALYSIS.pdf" download>Electrical circuits and analysis</a></li>  
+        </ul>
+      </details>
+
+       <details>
+      <summary>Estimating and costing in electrical engineering</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/Electrical Estimating and Costing digital notes.pdf" download>Estimating and costing in electrical engineering</a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary>Generation, transmission and distribution of electrical power</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download>Generation, transmission and distribution of electrical power</a></li>  
+        </ul>
+      </details>
+
+    
+
+
+
+
+  <h1 style="text-align: center;">3rd Year Notes</h1>  
+<h2>SEMESTER-V</h2>
+<details>
+      <summary>A.C machines</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/lecture1431325652gg.pdf" download>A.C machines</a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary>Energy management</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/EnergyManagementLectureNotes_2020.pdf" download>Energy management</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>Installation and maintenance of electrical equipments</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/n6524fa6b8c0bd.pdf" download>Installation and maintenance of electrical equipments</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>Industrial electronics and control of drives</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/n5e4a09d78d956.pdf" download>Industrial electronics and control of drives</a></li>  
+        </ul>
+      </details>
+
+       <details>
+      <summary>Sub-station switchgear and protection</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/Switch Gear & Protection.pdf" download>Sub-station switchgear and protection</a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary>Entrepreneurship development & management</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/DIP-EE-6TH SEM-EDM.pdf" download>Entrepreneurship development & management</a></li>  
+        </ul>
+      </details>
+
+
+
+      
+
+
+
+    
+<h2>SEMESTER-VI</h2>
+<details>
+      <summary>Employability skills</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/Employability_Skills10.pdf" download>Employability skills</a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary>Non-conventional energy sources</summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/NON_CONVENTIONAL_ENERGY_SOURCES_NOTES.pdf" download>Non-conventional energy sources</a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary>Application of computer software in electrical engineering</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/27_01_2024_127140255.pdf" download>Application of computer software in electrical engineering</a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary>SCADA,PLC &  Microcontrollers</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/PLC-MC-min.pdf" download>SCADA,PLC &  Microcontrollers</a></li>  
+        </ul>
+      </details>
+
+       <details>
+      <summary>Utilization of electrical energy</summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/UEE ppt.pdf" download>Utilization of electrical energy</a></li>  
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/exam_pdf/electrical/Electrical engi..pdf" download>Previous Year Paper</a></li>  
+        </ul>
+      </details>
+
+ </div>
+    </div>
+
+
+
+
+
+
+
+<!-- civil Branch -->
+<div class="accordion">
+      <div class="accordion-header">
+        <span>Civil Engineering </span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+         <h1 style="text-align: center;">2nd Year Notes</h1>
+        <h2>SEMESTER-III</h2>
+    <details>
+      <summary>Building material and construction</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/28_02_2023_1888478530.pdf" download>Building material and construction</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Fluid mechanics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/Fluid-Mechanics-Mach_th.pdf" download>Fluid mechanics</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Building drawing</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/2138All_3rd Semester_Civil Engineering.pdf" download>Building drawing</a></li>
+        </ul>
+      </details>
+
+
+
+
+      <details>
+      <summary>Basic surveying</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/survey_Eng.pdf" download>Basic surveying</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Engineering mechanics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/L01-03.pdf" download>Engineering mechanics</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Electrical and Mechanical Engineering System</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/BE3255-BASICCIVIL AND MECHANICAL ENGINEERING-48522634-BCM notes.pdf" download>electrical and mechanical engineering system</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things(Unit-01)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+
+
+<h2>SEMESTER-IV</h2>
+<details>
+      <summary>Advance surveying</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/lecture1625220282.pdf" download>Advance surveying</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Concrete technology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/6th-Sem_Civil_Concrete-Technology.pdf" download>Concrete technology</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Environmental & irrigation engineering drawing</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/6011.pdf" download>Environmental & irrigation engineering drawing</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Irrigation engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/ce8603-notes.pdf" download>Irrigation engineering</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Mechanics of structures</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/lecture1423904717.pdf" download>Mechanics of structures</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Water supply & waste water engineering</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/civil/SM_5th-Sem_Civil_Water-Supply-Waste-Water-Engineering.pdf" download>Water supply & waste water engineering</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things(Unit-01)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+
+
+  <h1 style="text-align: center;">3rd Year Notes</h1>     
+<h2>SEMESTER-V</h2>
+<details>
+      <summary></summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/" download></a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary></summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/" download></a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+
+    
+<h2>SEMESTER-VI</h2>
+<details>
+      <summary></summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/" download></a></li> 
+        </ul>
+      </details>
+
+ <details>
+      <summary></summary>
+      <ul>
+         <li><a href="PDF/notes_pdf/electrical/" download></a></li>
+          </ul>
+      </details>
+
+      <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+ <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+
+       <details>
+      <summary></summary>
+      <ul>
+        <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+      
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/electrical/" download></a></li>  
+        </ul>
+      </details>
+
+ </div>
+    </div>
+
+
+
+
+
+
+
+
+<!-- pharmacy Branch -->
+<div class="accordion">
+      <div class="accordion-header">
+        <span>Pharmacy</span>
+        <span>+</span>
+      </div>
+      <div class="accordion-content">
+         <h1 style="text-align: center;">1st Year Notes</h1>
+    <details>
+      <summary>Pharmaceutics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/PHARMACEUTICS NOTES.pdf" download>Pharmaceutics</a></li>
+        </ul>
+      </details>
+
+
+
+      <details>
+      <summary>Pharmacognosy</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/D. PHARM PHARMACOGNOSY NOTES.pdf" download>Pharmacognosy</a></li>
+      </details>
+
+
+
+      <details>
+      <summary>Social Pharmacy</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/INTRODUCTION-TO-SOCIAL-PHARMACY.pdf" download>Social Pharmacy</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Human Anatomy and physiology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/ANATOMY_PHYSIOLOGY.pdf" download>Human Anatomy and physiology</a></li>
+        </ul>
+      </details>
+
+
+       <details>
+      <summary>Pharmaceutical Chemistry</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/DPHARM_1Y_12T_Pharm.Chemistry I.pdf" download>Pharmaceutical Chemistry</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things(Unit-01)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+
+ <h1 style="text-align: center;">2nd Year Notes</h1>
+<details>
+      <summary>Pharmacology</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/1615188237_Pharmacognosy1.pdf" download>Pharmacology</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Pharmacotherapeutics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/coursematerial-10034.pdf" download>Pharmacotherapeutics</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Biochemistry</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/SAC 124 fundamentals of biochemistry lecture notes.pdf" download>Biochemistry</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Law and Ethics</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/Paper-6-New.pdf" download>Law and Ethics</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Community pharmacy and Management</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/Community Pharmacy and Management Book.pdf" download>Community pharmacy and Management</a></li>
+        </ul>
+      </details>
+
+      <details>
+      <summary>Hospital and Clinical Pharmacy</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/pharmacy/Hospital and Clinical Pharmacy (DPH-216)(U-2,P-2).pdf" download>Hospital and Clinical Pharmacy</a></li>
+        </ul>
+      </details>
+
+
+      <details>
+      <summary>Previous Year Papers</summary>
+      <ul>
+          <li><a href="PDF/notes_pdf/Internet of Things - Unit I - Introduction to IoT.pdf" download>Internet Of Things(Unit-01)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-02)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-03)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-04)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-05)</a></li>
+          <li><a href="pdfs/it-2ndyear-dsnotes.pdf" download>Internet Of Things(Unit-06)</a></li>
+        </ul>
+      </details>
+
+ </div>
+    </div>
+
+
+</div>
+
+
+  <script>
+    // Accordion Functionality
+    const accordions = document.querySelectorAll(".accordion");
+
+    accordions.forEach(acc => {
+      const header = acc.querySelector(".accordion-header");
+      header.addEventListener("click", () => {
+        const content = acc.querySelector(".accordion-content");
+        const symbol = header.querySelector("span:last-child");
+
+        if (content.style.display === "block") {
+          content.style.display = "none";
+          symbol.textContent = "+";
+        } else {
+          content.style.display = "block";
+          symbol.textContent = "-";
+        }
+      });
+    });
+  </script>
+
+
+  <!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios2.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>   
+          <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>        
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb; ">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+ 
+
+</body> 
+</html>

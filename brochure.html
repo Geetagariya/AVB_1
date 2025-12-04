@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <style>
+
+ body {       
+      font-family: Arial, sans-serif;       
+      margin: 0;       
+      background: #f4f7fa;       
+      color: #333;     
+    }       
+    
+
+ /* Header */         
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 15px 30px; background-color: #004080; color: white; }          
+    .logo-section { display: flex; align-items: center; }          
+    .logo-section img { width: 15%; height: 10%; object-fit: contain; margin-right: 15px; }          
+    .college-text { display: flex; flex-direction: column; line-height: 1.2; }          
+    .college-text .hindi { font-size: 28px; font-weight: bold; }          
+    .college-text .english { font-size: 24px; }          
+
+    .center-title { width: 100%; overflow: hidden; background-color: #f9f9f9; padding: 10px 0; border-top: 2px solid #004080; border-bottom: 2px solid #004080; } 
+    .marquee { display: flex; width: max-content; animation: scroll 30s linear infinite; } 
+    .marquee span { margin-right: 80%; font-size: 24px; font-weight: bold; color: #004080; white-space: nowrap; } 
+    @keyframes scroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-200%); } }  
+
+    /* Navigation */         
+    .nav-section { display: flex; justify-content: center; background-color: #0066cc; }          
+    .nav-section a { color: white; text-decoration: none; padding: 12px 25px; margin: 5px; background-color: #004080; border-radius: 5px; transition: 0.3s; }          
+    .nav-section a:hover { background-color: #00264d; }  
+    /* Publisher Button Highlight */
+.nav-section a.publisher {
+  background-color: #0099ff;   /* halka blue */
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(0,153,255,0.7);
+  transition: 0.3s ease-in-out;
+}
+
+.nav-section a.publisher:hover {
+  background-color: #0066cc;   /* dark blue hover */
+  box-shadow: 0 0 15px rgba(0,153,255,1);
+}      
+
+
+
+
+
+
+#heading {
+  text-align: center;
+  margin: 20px 5px;
+  font-size: 29px;
+  font-family: 'Times New Roman', serif;
+  font-weight: 600;
+  color: rgba(14, 41, 165, 0.975);
+}
+
+/* grid for 3 cards in row */
+#departments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 0 30px;
+}
+
+/* common card design */
+.card {
+  border: 2px solid rgba(5, 106, 222, 0.836);
+  height: 250px;
+  text-align: center;
+  border-radius: 14px;
+  transition: all 0.4s ease;
+  padding: 15px;
+}
+
+.card img {
+  height: 67px;
+  width: 68px;
+  margin-top: 10px;
+}
+
+.card h3 {
+  font-size: 21px;
+  font-family: sans-serif;
+  font-weight: 500;
+  color: #00356B;
+  margin: 8px 0;
+}
+
+.card p {
+  font-size: 14px;
+  font-family: sans-serif;
+  font-weight: 500;
+  color: #666666;
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: rgba(5, 106, 222, 0.836);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.4s;
+}
+
+/* Different hover colors */
+.card1:hover { background: #007BFF; color: white; border: 1px solid white; }
+.card2:hover { background: #28A745; color: white; border: 1px solid white; }
+.card3:hover { background: #FFC107; color: black; border: 1px solid white; }
+.card4:hover { background: #DC3545; color: white; border: 1px solid white; }
+.card5:hover { background: #6F42C1; color: white; border: 1px solid white; }
+.card6:hover { background: #0c9e72; color: white; border: 1px solid white; }
+
+/* text & button color change on hover */
+.card:hover h3,
+.card:hover p { color: inherit; }
+
+.card:hover button {
+  background: white;
+  color: black;
+}
+
+
+
+
+
+
+.prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      transition: 0.3s;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+    }
+
+    .next { right: 0; border-radius: 3px 0 0 3px; }
+    .prev:hover, .next:hover { background-color: rgba(0,0,0,0.6); }
+
+
+/* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      
+    }
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  #departments {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #departments {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+
+   <header class="header">         
+    <div class="logo-section">             
+      <img src="logo.png.jpg" alt="logo">             
+      <div class="college-text">                 
+        <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>                 
+        <span class="english">Government Polytechnic Nainital</span>             
+      </div>         
+    </div>              
+  </header>    
+
+  <div class="center-title">     
+    <div class="marquee">         
+      <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>     
+    </div> 
+  </div>       
+
+  <nav class="nav-section">  
+    <a href="officestaff.html">Staff</a>       
+    <a href="faculty.html">Faculty</a>              
+  </nav>           
+
+
+
+
+
+    <h1 id="heading" style="margin-bottom: 2%;font-size: 300%;">BROCHURE</h1>
+    <p style="text-align: center;font-family: 'Times New Roman', Times, serif;font-weight: 500;font-size: large;">Our institute offers six professional diploma courses through this brochure section.
+These courses focus on skill development, practical learning, and career building.</p>
+<p style="text-align: center;font-family: 'Times New Roman', Times, serif;font-weight: 500;font-size: large;">Explore each program to find the right course that matches your interest and future goals.</p>
+
+
+    <div id="departments">
+        <div class="card card1">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/02/engineering.png" alt="">
+            <h3>Civil Engineering</h3>
+            <p>Diploma program in Civil Engineering</p>
+            <button onclick="window.location.href='civil.html'">
+                Read More
+            </button>
+
+        </div>
+
+        <div class="card card2">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/02/setting.png" alt="">
+            <h3>Information Technology</h3>
+            <p>Diploma Program in IT</p>
+            <button onclick="window.location.href='it.html'">Read More</button>
+        </div>
+
+        <div class="card card3">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/02/mechanic.png" alt="">
+            <h3>Mechanical Engineering</h3>
+            <p>Diploma Program in Mechanical Engineering</p>
+            <button onclick="window.location.href='mech.html'">Read More</button>
+        </div>
+
+        <div class="card card4">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/02/automated-engineering.png" alt="">
+            <h3>Electronics Engineering</h3>
+            <p>Diploma program in Electronics Engineering</p>
+            <button onclick="window.location.href='electronics.html'">Read More</button>
+        </div>
+
+        <div class="card card5">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/02/drugstore.png" alt="">
+            <h3>Pharmacy</h3>
+            <p>Diploma program in Pharmacy</p>
+            <button onclick="window.location.href='pharmacy.html'">Read More</button>
+        </div>
+
+        <div class="card card6">
+            <img src="https://gpdehradun.org.in/wp-content/uploads/2025/06/e-images-1.jpg" alt="">
+            <h3>Electrical Engineering</h3>
+            <p>Diploma Program in Electrical Engineering</p>
+            <button onclick="window.location.href='electrical.html'">Read More</button>
+        </div>
+    </div>
+
+    <script src="script.js+">
+
+    </script>
+
+
+
+<!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;margin-top: 5%;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios2.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>  
+          <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>         
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb; ">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+
+</body>
+</html>

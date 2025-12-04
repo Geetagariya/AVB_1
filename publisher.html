@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Uploads</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eaf4ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      background-color: #004080;
+      color: white;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-section img {
+       width: 15%;
+            height: 10%;
+            object-fit: contain;
+            margin-right: 15px;
+    }
+
+    .college-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .college-text .hindi {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .college-text .english {
+      font-size: 24px;
+    }
+
+    .center-title {
+      width: 100%;
+      overflow: hidden;
+      background-color: #f9f9f9;
+      padding: 10px 0;
+      border-top: 2px solid #004080;
+      border-bottom: 2px solid #004080;
+    }
+
+    .marquee {
+      display: flex;
+      width: max-content;
+      animation: scroll 30s linear infinite;
+    }
+
+    .marquee span {
+      margin-right: 80%;
+      font-size: 24px;
+      font-weight: bold;
+      color: #004080;
+      white-space: nowrap;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-200%); }
+    }
+
+    /* Navigation buttons */
+    .nav-section {
+      display: flex;
+      justify-content: center;
+      background-color: #0066cc;
+    }
+
+    .nav-section a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      margin: 5px;
+      background-color: #004080;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .nav-section a:hover {
+      background-color: #00264d;
+    }
+
+    .hero {
+      color: #0077cc;
+      background-color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      margin-bottom:15px;
+      color:#004080;
+    }
+
+    /* Upload form */
+    .upload-form {
+      background: #fff;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      font-family: 'Times New Roman', Times, serif;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    /* Reduced neon glow effect */
+    .upload-form:hover,
+    .upload-form:focus-within {
+      box-shadow: 
+        0 0 4px rgb(108, 183, 223), 
+        0 0 8px rgb(97, 156, 110), 
+        0 0 12px rgb(232, 211, 19);
+      transform: translateY(-2px);
+    }
+
+    .upload-form input,
+    .upload-form textarea,
+    .upload-form button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .upload-form button {
+      background: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .upload-form button:hover {
+      background: #005fa3;
+    }
+
+    h2 {
+      text-align: center;
+      color: #005fa3;
+      margin-top: 40px;
+    }
+
+    .posts, .pdfs, .videos {
+      max-width: 900px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .post-card, .pdf-card, .video-card {
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .post-card:hover, .pdf-card:hover, .video-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .post-card img, .video-card video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .post-content, .pdf-content, .video-content {
+      padding: 15px;
+    }
+
+    .post-content h3, .pdf-content h3, .video-content h3 {
+      margin: 0;
+      color: #0077cc;
+    }
+
+    .post-content p {
+      margin-top: 8px;
+      color: #444;
+    }
+
+    .pdf-content a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #0077cc;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .pdf-content a:hover {
+      background: #005fa3;
+    }
+
+    /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo-section {
+        margin-bottom: 10px;
+      }
+      .center-title {
+        font-size: 18px;
+      }
+      .nav-section {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-section">
+      <img src="logo.png.jpg" alt="logo">
+      <div class="college-text">
+        <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>
+        <span class="english">Government Polytechnic Nainital</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="center-title">
+    <div class="marquee">
+      <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital Audio Video Book</span>
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital Audio Video Book</span>
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital Audio Video Book</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav-section">
+    <a href="index.html">Home</a>
+    <a href="book.html">Books</a>
+    <a href="notes.html">Notes</a>
+    <a href="videos.html">Videos</a>
+    <a href="audios.html">Audios</a>
+    <a href="faculty.html">Brochure</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="section-title" style="font-size: 220%; font-weight: 500; margin-top: 2%;">Upload Your Articles, Photos, PDFs & Videos</div>
+  
+  <div class="upload-form">
+    <input type="text" id="title" placeholder="Enter Title" required>
+    <textarea id="article" rows="5" placeholder="Write your article..." required></textarea>
+    <input type="file" id="imageUpload" accept="image/*">
+    <input type="file" id="pdfUpload" accept="application/pdf">
+    <input type="file" id="videoUpload" accept="video/*">
+    <button onclick="addPost()">Submit</button>
+  </div>
+
+  <h2 style="font-family: 'Times New Roman', Times, serif;">Photos & Articles</h2>
+  <div class="posts" id="posts"></div>
+
+  <h2 style="font-family: 'Times New Roman', Times, serif;">PDF Uploads</h2>
+  <div class="pdfs" id="pdfs"></div>
+
+  <h2 style="font-family: 'Times New Roman', Times, serif;">Video Uploads</h2>
+  <div class="videos" id="videos"></div>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <!-- Footer & About Section (unchanged) -->
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>            
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios2.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li> 
+          <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>          
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+      </div>            
+    </div>   
+  </div>    
+
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb;">     
+    <p>&copy; 2025 Digital Audio Video Book | Government Polytechnic Nainital</p>   
+  </footer>  
+
+  <script>
+    function addPost() {
+      const title = document.getElementById("title").value;
+      const article = document.getElementById("article").value;
+      const imageFile = document.getElementById("imageUpload").files[0];
+      const pdfFile = document.getElementById("pdfUpload").files[0];
+      const videoFile = document.getElementById("videoUpload").files[0];
+
+      if (title && article) {
+        const postCard = document.createElement("div");
+        postCard.classList.add("post-card");
+        if (imageFile) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(imageFile);
+          postCard.appendChild(img);
+        }
+        const content = document.createElement("div");
+        content.classList.add("post-content");
+        const h3 = document.createElement("h3");
+        h3.textContent = title;
+        const p = document.createElement("p");
+        p.textContent = article;
+        content.appendChild(h3);
+        content.appendChild(p);
+        postCard.appendChild(content);
+        document.getElementById("posts").prepend(postCard);
+      }
+
+      if (pdfFile) {
+        const pdfCard = document.createElement("div");
+        pdfCard.classList.add("pdf-card");
+        const content = document.createElement("div");
+        content.classList.add("pdf-content");
+        const h3 = document.createElement("h3");
+        h3.textContent = pdfFile.name;
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(pdfFile);
+        link.target = "_blank";
+        link.textContent = "View PDF";
+        content.appendChild(h3);
+        content.appendChild(link);
+        pdfCard.appendChild(content);
+        document.getElementById("pdfs").prepend(pdfCard);
+      }
+
+      if (videoFile) {
+        const videoCard = document.createElement("div");
+        videoCard.classList.add("video-card");
+        const vid = document.createElement("video");
+        vid.src = URL.createObjectURL(videoFile);
+        vid.controls = true;
+        const content = document.createElement("div");
+        content.classList.add("video-content");
+        const h3 = document.createElement("h3");
+        h3.textContent = videoFile.name;
+        content.appendChild(h3);
+        videoCard.appendChild(vid);
+        videoCard.appendChild(content);
+        document.getElementById("videos").prepend(videoCard);
+      }
+
+      document.getElementById("title").value = "";
+      document.getElementById("article").value = "";
+      document.getElementById("imageUpload").value = "";
+      document.getElementById("pdfUpload").value = "";
+      document.getElementById("videoUpload").value = "";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Lectures</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+ /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 22px;
+      }
+      .accordion-header {
+        font-size: 16px;
+      }
+    }
+
+/* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background-color: #004080;
+            color: white;
+            
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-section img {
+            width: 15%;
+            height: 10%;
+            object-fit: contain;
+            margin-right: 15px;
+
+        }
+
+        .college-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .college-text .hindi {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .college-text .english {
+            font-size: 24px;
+        }
+
+       
+.center-title {
+    width: 100%;
+    overflow: hidden;
+    background-color: #f9f9f9;
+    padding: 10px 0;
+    border-top: 2px solid #004080;
+    border-bottom: 2px solid #004080;
+}
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: scroll 30s linear infinite;
+}
+.marquee span {
+    margin-right: 80%;
+    font-size: 24px;
+    font-weight: bold;
+    color: #004080;
+    white-space: nowrap;
+}
+@keyframes scroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-200%); }
+
+}
+
+/* Navigation buttons / handle section */
+        .nav-section {
+            display: flex;
+            justify-content: center;
+            background-color: #0066cc;
+        }
+
+        .nav-section a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 5px;
+            background-color: #004080;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-section a:hover {
+            background-color: #00264d;
+        }
+
+         /* Publisher Button Highlight */
+.nav-section a.publisher {
+  background-color: #0099ff;   /* halka blue */
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(0,153,255,0.7);
+  transition: 0.3s ease-in-out;
+}
+
+.nav-section a.publisher:hover {
+  background-color: #0066cc;   /* dark blue hover */
+  box-shadow: 0 0 15px rgba(0,153,255,1);
+}      
+
+
+
+
+
+
+
+    header {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    details {
+      margin: 15px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 10px;
+      background: #f1f1f1;
+    }
+
+    summary {
+      font-weight: bold;
+      font-size: 18px;
+      cursor: pointer;
+      color: #2c3e50;
+    }
+
+    .lecture {
+      margin: 12px 0;
+      padding: 12px;
+      background: #ecf0f1;
+      border-radius: 6px;
+    }
+
+    .lecture h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #34495e;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+     /* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      
+    }
+  </style>
+</head>
+<body>
+
+  
+<!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <img src="logo.png.jpg" alt="logo">
+            <div class="college-text">
+                <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>
+                <span class="english">Government Polytechnic Nainital</span>
+            </div>
+        </div>
+        
+    </header>
+
+
+
+<div class="center-title">
+    <div class="marquee">
+        <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+        <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+        <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>
+    </div>
+</div>
+
+
+    <nav class="nav-section">
+      <a href="index.html">Home</a>
+        <a href="book.html">Books</a>
+        <a href="notes.html">Notes</a>
+       <a href="videos.html">Videos</a>
+        <a href="faculty.html">Brochure</a>
+         <!-- Publisher Button -->
+  <a href="faculty.html" class="publisher">Reach us</a>               
+    <a href="contact.html">Contact</a>     
+  </nav>
+       
+
+
+  <div class="container">
+   <h1 style="color: #2c3e50;">Audio Library</h1>  
+
+   
+
+
+<details>
+      <summary>C Language</summary>
+
+      <div class="lecture">
+        <h4>Data type in C</h4>
+        <audio controls>
+          <source src="audios/c language/data type.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Variable in C </h4>
+        <audio controls>
+          <source src="audios/c language/variable .mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Token in C</h4>
+        <audio controls>
+          <source src="audios/c language/tokens in c.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+
+      <div class="lecture">
+        <h4>Function in C</h4>
+        <audio controls>
+          <source src="audios/c language/function.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>LOOPS in C</h4>
+        <audio controls>
+          <source src="audios/c language/loops.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>For Loop </h4>
+        <audio controls>
+          <source src="audios/c language/for.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>While Loop</h4>
+        <audio controls>
+          <source src="audios/c language/while loop.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+
+      <div class="lecture">
+        <h4>do-while </h4>
+        <audio controls>
+          <source src="audios/c language/do while loop.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>Break & Continue</h4>
+        <audio controls>
+          <source src="audios/c language/break&continue.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>Array & Pointer</h4>
+        <audio controls>
+          <source src="audios/c language/array &pointer.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+    <div class="lecture">
+        <h4>String in C</h4>
+        <audio controls>
+          <source src="audios/c language/strings.mp3" type="audio/mp3">
+        </audio>
+      </div>
+  
+
+<div class="lecture">
+        <h4>If-ELSE</h4>
+        <audio controls>
+          <source src="audios/c language/if else.mp3" type="audio/mp3">
+        </audio>
+      </div>
+  
+
+    <div class="lecture">
+        <h4>Operator</h4>
+        <audio controls>
+          <source src="audios/c language/operator.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+    <div class="lecture">
+        <h4>Recursion</h4>
+        <audio controls>
+          <source src="audios/c language/recursion.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+
+    <div class="lecture">
+        <h4>Call by refrence</h4>
+        <audio controls>
+          <source src="audios/c language/call by ref.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+
+    <div class="lecture">
+        <h4>Call by address</h4>
+        <audio controls>
+          <source src="audios/c language/call by add.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+
+    <div class="lecture">
+        <h4>Call by value</h4>
+        <audio controls>
+          <source src="audios/c language/call by value.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+    <div class="lecture">
+        <h4>Keywords</h4>
+        <audio controls>
+          <source src="audios/c language/keywords .mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+
+
+    <div class="lecture">
+        <h4>File Handling</h4>
+        <audio controls>
+          <source src="audios/c language/file handling.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+
+    <div class="lecture">
+        <h4>Identifiers</h4>
+        <audio controls>
+          <source src="audios/c language/identifier.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    
+</details>
+
+
+
+
+
+
+<!-- Category 3-->
+    <details>
+      <summary>Python Programming</summary>
+
+      <div class="lecture">
+        <h4>Strings</h4>
+        <audio controls>
+          <source src="audios/python/string.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Function</h4>
+        <audio controls>
+          <source src="audios/python/function.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>Loops</h4>
+        <audio controls>
+          <source src="audios/python/loops.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>OOPS in Python</h4>
+        <audio controls>
+          <source src="audios/python/oops in python.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Recursion</h4>
+        <audio controls>
+          <source src="audios/python/recurtion.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>List in Python</h4>
+        <audio controls>
+          <source src="audios/python/list in python.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>File Handling </h4>
+        <audio controls>
+          <source src="audios/python/file handling.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Dictinory</h4>
+        <audio controls>
+          <source src="audios/python/dictinory.mp3" type="audio/mp3">
+        </audio>
+      </div>
+    </details>
+
+
+
+
+     <details>
+      <summary>Data Structure</summary>
+
+      <div class="lecture">
+        <h4>Introduction of DSA</h4>
+        <audio controls>
+          <source src="audios/dsa/intro.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Application of Stack</h4>
+        <audio controls>
+          <source src="audios/dsa/application of stack.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Queue in Stack</h4>
+        <audio controls>
+          <source src="audios/dsa/queue in ds.mp3" type="audio/mp3">
+     </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Difference between Stack & Queue</h4>
+        <audio controls>
+          <source src="audios/dsa/diff btwn stack and queue.mp3" type="audio/mp3">
+       </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>Difference between Graph & Tree</h4>
+        <audio controls>
+          <source src="audios/dsa/tree&graph.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+<div class="lecture">
+        <h4>Difference between Linked List </h4>
+        <audio controls>
+          <source src="audios/dsa/array &linked list.mp3" type="audio/mp3">
+      </audio>
+      </div>
+    </details>
+
+
+
+
+
+ <details>
+      <summary>Engineering</summary>
+
+      <div class="lecture">
+        <h4>Introduction</h4>
+        <audio controls>
+          <source src="audios/engg/wce.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Electrical Engineering</h4>
+        <audio controls>
+          <source src="audios/engg/el3.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+       <div class="lecture">
+        <h4>Information Technology</h4>
+        <audio controls>
+          <source src="audios/engg/it.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+
+       <div class="lecture">
+        <h4>Mechnical Engineering</h4>
+        <audio controls>
+          <source src="audios/engg/intro.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+
+      <div class="lecture">
+        <h4>Electronic Engineering</h4>
+        <audio controls>
+          <source src="audios/engg/intro.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+      <div class="lecture">
+        <h4>Electronic Engineering</h4>
+        <audio controls>
+          <source src="audios/engg/elect.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+<div class="lecture">
+        <h4>Pharmacy</h4>
+        <audio controls>
+          <source src="audios/engg/pharmacy.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+
+    </details>
+
+
+
+
+
+
+    <details>
+      <summary>Government Polytechnic</summary>
+
+      <div class="lecture">
+        <h4>Introduction Of Government Polytechnic Nainital</h4>
+        <audio controls>
+          <source src="audios/podcast/ad1.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>How to download our syllabus</h4>
+        <audio controls>
+          <source src="audios/podcast/ad2.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Jeep related quaries</h4>
+        <audio controls>
+          <source src="audios/podcast/ad3.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </details>
+
+    
+
+    <!-- Category 2 -->
+    <details>
+      <summary>Poetry</summary>
+
+      <div class="lecture">
+        <h4>Poem on GPN</h4>
+        <audio controls>
+          <source src="audios/poetry/ad1.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Poem on Nature</h4>
+        <audio controls>
+          <source src="audios/poetry/ad2.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+  
+
+
+      <div class="lecture">
+        <h4>Poem on Memories</h4>
+        <audio controls>
+          <source src="audios/poetry/ad3.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>Poem on Friendship</h4>
+        <audio controls>
+          <source src="audios/poetry/ad4.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </details>
+
+
+<!-- Category 3-->
+    <details>
+      <summary>Motivation</summary>
+
+      <div class="lecture">
+        <h4>Public Speaking</h4>
+        <audio controls>
+          <source src="audios/motivation/public speaking.mp3" type="audio/mp3">
+        </audio>
+      </div>
+
+      <div class="lecture">
+        <h4>stories</h4>
+        <audio controls>
+          <source src="audios/motivation/interest.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </details>
+
+
+
+
+  </div>
+
+
+
+<!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>  
+           <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>        
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb; ">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+  <script>
+    function showBranch(branch) {
+      document.querySelectorAll('.book-section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(branch).style.display = 'block';
+    }
+    function downloadBook(pdfLink) {
+      let a = document.createElement('a');
+      a.href = pdfLink;
+      a.download = pdfLink.split('/').pop();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert("Downloaded Successfully ✅");
+    }
+    // Default open IT
+    showBranch('it');
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+ 

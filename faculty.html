@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Polytechnic Nainital - Faculty</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/faculty&Ostaff.css">
+
+</head>
+
+
+
+<body>     
+  <!-- Header -->     
+  <header class="header">         
+    <div class="logo-section">             
+      <img src="logo.png.jpg" alt="logo">             
+      <div class="college-text">                 
+        <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>                 
+        <span class="english">Government Polytechnic Nainital</span>             
+      </div>         
+    </div>              
+  </header>    
+
+  <div class="center-title">     
+    <div class="marquee">         
+      <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>     
+    </div> 
+  </div>       
+
+  <nav class="nav-section">   
+    <a href="index.html">Home</a>     
+    <a href="book.html">Books</a>          
+    <a href="notes.html">Notes</a>        
+    <a href="videos.html">Videos</a>         
+    <a href="audios.html">Audios</a>                  
+  <!-- Publisher Button -->
+  <a href="publisher.html" class="publisher">Reach us</a>      
+    <a href="contact.html">Contact</a>     
+  
+        </nav>
+
+
+
+<!-- main Section starts -->
+<main>
+<h1 style="text-align: center;color: #004080;font-weight: bold;font-family: 'Times New Roman', Times, serif;font-size: 400%;">BROCHURE</h1>
+
+<!-- Faculty Hero Section -->
+<section class="faculty-hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 fw-bold mb-4">Our Faculty</h1>
+        <p class="lead mb-4">Meet our experienced and dedicated faculty members across all departments</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Faculty Overview Section -->
+<section class="py-5" style="background-color: var(--bg-secondary);">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="section-title text-center mb-4">Our Distinguished Faculty</h2>
+        <p class="mb-4">
+          At Government Polytechnic Nainital, we take pride in our team of highly qualified and experienced faculty members. 
+          Our educators are committed to providing quality technical education and mentoring students to become industry-ready professionals.
+        </p>
+        <p class="mb-4">
+          With a perfect blend of academic excellence and industry experience, our faculty members bring real-world insights 
+          into the classroom, ensuring our students receive a comprehensive education that prepares them for successful careers.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">75+</h3>
+            <p class="mb-0">Faculty Members</p>
+          </div>
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">6</h3>
+            <p class="mb-0">Departments</p>
+          </div>
+          <div class="text-center">
+            <h3 class="text-primary fw-bold">15+</h3>
+            <p class="mb-0">Average Experience</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1524178239889-9a31759ed6e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Faculty Group" class="img-fluid rounded shadow">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="container">
+    <h2 class="section-title">Our Distinguished Faculty</h2>
+    
+   <!-- Department Filter Section -->
+<div class="filter-buttons">
+  <button class="filter-btn active" data-filter="all">
+    <i class="bi bi-people-fill"></i> All Faculty
+  </button>
+  <button class="filter-btn" data-filter="administration">
+    <i class="bi bi-building"></i> Administration
+  </button>
+  <button class="filter-btn" data-filter="hod">
+    <i class="bi bi-award"></i> Heads of Department
+  </button>
+  <button class="filter-btn" data-filter="it">
+    <i class="bi bi-laptop"></i> Information Technology
+  </button>
+  <button class="filter-btn" data-filter="electronics">
+    <i class="bi bi-cpu"></i> Electronics
+  </button>
+  <button class="filter-btn" data-filter="electrical">
+    <i class="bi bi-lightning-charge"></i> Electrical
+  </button>
+  <button class="filter-btn" data-filter="civil">
+    <i class="bi bi-building"></i> Civil
+  </button>
+  <button class="filter-btn" data-filter="mechanical">
+    <i class="bi bi-gear"></i> Mechanical
+  </button>
+  <button class="filter-btn" data-filter="pharmacy">
+    <i class="bi bi-capsule"></i> Pharmacy
+  </button>
+  <button class="filter-btn" data-filter="first-year">
+    <i class="bi bi-mortarboard"></i> First Year
+  </button>
+  <button class="filter-btn" data-filter="workshop">
+    <i class="bi bi-tools"></i> Workshop
+  </button>
+  <button class="filter-btn" data-filter="library">
+    <i class="bi bi-book"></i> Library Staff
+  </button>
+</div>
+
+    <!-- Faculty Cards Container -->
+    <div class="row" id="facultyContainer">
+      <!-- Faculty cards will be populated by JavaScript -->
+    </div>
+  </div>
+  
+  <!-- Faculty Detail Modal -->
+  <div class="faculty-detail-modal" id="facultyDetailModal">
+    <div class="faculty-detail-content">
+      <button class="faculty-detail-close" id="facultyDetailClose">&times;</button>
+      <div class="faculty-detail-body">
+        <div class="faculty-detail-image">
+          <div class="faculty-detail-img-container">
+            <img id="facultyDetailMainImage" src="" alt="Faculty Image" class="faculty-detail-main-image">
+          </div>
+        </div>
+        <div class="faculty-detail-info">
+          <h2 id="facultyDetailName" class="faculty-detail-name"></h2>
+          <p class="faculty-detail-designation" id="facultyDetailDesignation"></p>
+          
+          <div class="faculty-detail-about" id="facultyDetailAbout"></div>
+          
+          <div class="faculty-detail-section">
+            <h6><i class="bi bi-award"></i> Qualifications</h6>
+            <p id="facultyDetailQualification"></p>
+          </div>
+          
+          <div class="faculty-detail-section">
+            <h6><i class="bi bi-briefcase"></i> Experience</h6>
+            <p id="facultyDetailExperience"></p>
+          </div>
+          
+          <div class="faculty-detail-section">
+            <h6><i class="bi bi-stars"></i> Specializations</h6>
+            <p id="facultyDetailSpecialization"></p>
+          </div>
+          
+          <div class="faculty-detail-section">
+            <h6><i class="bi bi-telephone"></i> Contact</h6>
+            <p id="facultyDetailContact"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+
+
+ 
+
+<div style="text-align:center;">
+  <button
+    style="
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      border-radius: 28px;
+      background: linear-gradient(#004080);
+      color: white;
+      margin-bottom: 5%;
+    "
+  >
+   <a href="officestaff.html" style="color: white;text-decoration: none;">Read more</a>
+  </button>
+</div>
+
+
+
+
+<!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios2.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>   
+          <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>        
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb;  background: #004080; color: white; text-align: center; padding: 15px;">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+
+
+ <!-- main Section ends -->
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/faculty.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books - Digital Audio Video Book</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: Arial, sans-serif;
+      background:#f5f5f5;
+      color:#333;
+    }
+
+
+/* Responsive */         
+    @media (max-width: 768px) {             
+      .header { flex-direction: column; text-align: center; }             
+      .logo-section { margin-bottom: 10px; }             
+      .center-title { font-size: 18px; }             
+      .nav-section { flex-direction: column; }         
+    }   
+
+    /* Header */         
+    .header
+     { display: flex; 
+      align-items: center; 
+      justify-content: space-between;
+       padding: 15px 30px;
+        background-color: #004080;
+         color: white; 
+        }          
+    .logo-section {
+       display: flex; 
+       align-items: center; 
+      }          
+    .logo-section img { 
+      width: 15%;
+       height: 10%;
+        object-fit: contain;
+         margin-right: 15px; 
+        }          
+    .college-text {
+       display: flex;
+        flex-direction: column; 
+        line-height: 1.2;
+       }          
+    .college-text .hindi {
+       font-size: 28px;
+        font-weight: bold;
+       }          
+    .college-text .english { font-size: 24px; }          
+
+    .center-title { width: 100%; overflow: hidden; background-color: #f9f9f9; padding: 10px 0; border-top: 2px solid #004080; border-bottom: 2px solid #004080; } 
+    .marquee { display: flex; width: max-content; animation: scroll 30s linear infinite; } 
+    .marquee span { margin-right: 80%; font-size: 24px; font-weight: bold; color: #004080; white-space: nowrap; } 
+    @keyframes scroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-200%); } }  
+
+    /* Navigation */         
+    .nav-section { 
+      display: flex;
+       justify-content: center;
+        background-color: #0066cc;
+       }          
+    .nav-section a { 
+      color: white;
+       text-decoration: none;
+        padding: 12px 25px; 
+        margin: 5px; 
+        background-color: #004080; 
+        border-radius: 5px; 
+        transition: 0.3s; 
+      }          
+    .nav-section a:hover {
+       background-color: #00264d;
+       }  
+    /* Publisher Button Highlight */
+.nav-section a.publisher {
+  background-color: #0099ff;   
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(0,153,255,0.7);
+  transition: 0.3s ease-in-out;
+}
+
+.nav-section a.publisher:hover {
+  background-color: #0066cc;   
+  box-shadow: 0 0 15px rgba(0,153,255,1);
+}      
+
+.branches {
+      display: flex;
+      justify-content: center;
+      background: #2c3e50;
+    }
+     .branches button {
+      flex: 1;
+      padding: 12px;
+      cursor: pointer;
+      background: #34495e;
+      border: none;
+      color: white;
+      font-size: 16px;
+      transition:0.3s;
+    }
+    
+    .branches button:hover {background:#002147;}
+    h2 {
+      background: #004080;
+    }
+
+
+
+
+
+    .book-section {
+      display:none;
+      padding:20px 30px;
+      margin-bottom: 3%;
+    }
+    
+
+.section-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#004080;
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:40px;
+
+}
+    .book{
+        background:#fff;
+        padding:15px;border-radius:8px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.1);
+        text-align:center;
+        width: 210px;
+    }
+    .book img {
+        width:160px;
+        height:180px;
+        object-fit:cover;
+        margin-bottom:10px;
+    }
+    .book h3{
+        font-size:16px;
+        margin-bottom:10px;
+        color:#004080;
+    }
+    
+
+         .book button{
+        text-decoration:none;
+        color:#fff;
+        background:#2a4dff;
+        padding:8px 12px;
+      border-radius:5px;
+      transition:0.3s;
+      display:inline-block;
+    }
+    .book-button :hover{background:#00264d;
+    }
+        
+
+     
+/* Footer */
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    
+      
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+ <!-- Header -->     
+  <header class="header">         
+    <div class="logo-section">             
+      <img src="logo.png.jpg" alt="logo">             
+      <div class="college-text">                 
+        <span class="hindi">राजकीय पॉलीटेक्निक नैनीताल</span>                 
+        <span class="english">Government Polytechnic Nainital</span>             
+      </div>         
+    </div>              
+  </header>    
+
+  <div class="center-title">     
+    <div class="marquee">         
+      <span style="font-size: 180%;  font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>         
+      <span style="font-size: 180%; font-family: 'Times New Roman', Times, serif;">Digital  Audio Video Book</span>     
+    </div> 
+  </div>       
+
+  <nav class="nav-section">         
+    <a href="index.html">Home</a>          
+    <a href="notes.html">Notes</a>        
+    <a href="videos.html">Videos</a>         
+    <a href="audios.html">Audios</a>         
+    <a href="faculty.html">Brochure</a>     
+         
+  <!-- Publisher Button -->
+  <a href="publisher.html" class="publisher">Reach us</a>               
+    <a href="contact.html">Contact</a>     
+  </nav>           
+
+
+
+  <!-- Branch Buttons -->
+  <div class="branches">
+    <button onclick="showBranch('it')">Information Technology</button>
+    <button onclick="showBranch('civil')">Civil</button>
+    <button onclick="showBranch('mech')">Mechanical</button>
+    <button onclick="showBranch('elec')">Electrical</button>
+    <button onclick="showBranch('electro')">Electronics</button>
+    <button onclick="showBranch('pharma')">Pharmacy</button>
+  </div>
+
+
+  <div class="section-title" style="font-size: 220%; font-weight: 500; margin-top: 2%;">Books Available for Download</div>
+  <!-- Book Sections -->
+  <div id="it" class="book-section">
+    <div class="book-grid">
+      <div class="book">
+        <img src="images/books/it/cv1.jpg" alt="Book">
+        <h3>Programming in C</h3>
+        <button onclick="downloadBook('PDF/book_pdf/it_books/Let Us C By Yashwant Kanetkar.pdf')">Download</button>
+      </div>
+      
+        
+      <div class="book">
+       <img src="images/books/it/ds2.jpg" alt="Book 2">
+                <h3>Data Structures</h3>
+        <button onclick="downloadBook('PDF/book_pdf/it_books/DataStructures.pdf')">Download</button>
+      </div>
+
+
+
+      <div class="book">
+         <img src="images/books/it/python.jpg" alt="Book 3">
+                <h3>Python Programming</h3>
+        <button onclick="downloadBook('PDF/book_pdf/it_books/Introduction_to_Python_Programming_-_WEB.pdf')">Download</button>
+    </div>
+
+
+
+      <div class="book">
+        <img src="images/books/it/java2.jpg" alt="Book 4">
+                <h3>Java Programming</h3>
+        <button onclick="downloadBook('PDF/book_pdf/it_books/javabook.pdf')">Download</button>
+      </div>
+
+
+
+ <div class="book">
+                <img src="images/books/it/and2.jpg" alt="Book 5">
+                <h3>Android Application</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/it_books/android.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/it/iot2.jpg" alt="Book 6">
+                <h3>Internet Of Things</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/it_books/iot.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/it/soft.jpg" alt="Book 7">
+                <h3>Software Engineering</h3>
+              <button onclick="downloadBook('PDF/book_pdf/it_books/Software-Eng.pdf')">Download</button>   
+            </div>
+
+
+              <div class="book">
+                <img src="images/books/it/ecom2.jpg" alt="Book 8">
+                <h3>E-commerce</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/it_books/E-Commerce .pdf')">Download</button> 
+            </div>
+
+  <div class="book">
+                <img src="images/books/it/dc.jpg" alt="Book 9">
+                <h3>Data Communication</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/it_books/data communication.pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/it/os2.jpg" alt="Book 10">
+                <h3>Operating System</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/it_books/os.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/it/iwt.jpg" alt="Book 11">
+                <h3>Internet & Web Technology</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/it_books/iwt.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/it/cns2.jpg" alt="Book 12">
+                <h3>Cryptography & Network Security</h3>
+                <button onclick="downloadBook('PDF/book_pdf/it_books/Cryptography & ns.pdf')">Download</button>  
+            </div>
+    </div>
+  </div>
+
+
+
+  
+
+
+
+  <!--civil branch-->
+  <div id="civil" class="book-section">
+    <div class="book-grid">
+       <div class="book">
+                <img src="images/books/civil/cv1.jpg" alt="Book 5">
+                <h3>Basic surveying</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/surveying-chandra1.pdf')">Download</button>
+            </div>
+
+            <div class="book">
+                <img src="images/books/civil/cv26.jpg" alt="Book 5">
+                <h3>Building drawing</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Building-Drawing.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv27.jpg" alt="Book 5">
+                <h3>Engineering machine</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Engineering Mechanics.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv18.jpg" alt="Book 5">
+                <h3>Fluid mechanics</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/A Textbook of Fluid Mechanics and Hydraulic Machines by R.K Bansal.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv25.jpg" alt="Book 5">
+                <h3>Advance surveying</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/lecture1625220282.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv21.jpg" alt="Book 5">
+                <h3>Concrete technology</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/concrete_technology_2014.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/civil/cv2.jpg" alt="Book 5">
+                <h3>Irrigation engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/BOOK-Irrigation-Engineering-2.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv19.jpg" alt="Book 5">
+                <h3>Mechanics  of structure</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/STRUCTURAL_MECHANICS.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/civil/cv3.jpg" alt="Book 5">
+                <h3>Steel structure design</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Design of Steel Structures S K Duggal.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv20.jpg" alt="Book 5">
+                <h3>Employability skill</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/EmployabilitNew.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/civil/cv24.jpg" alt="Book 5">
+                <h3>Structural drawing</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/RCC.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/civil/cv22.jpg" alt="Book 5">
+                <h3>Estimating and costing</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Estimating-Costing-civil.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/civil/cv11.jpg" alt="Book 5">
+                <h3>Geotechnical engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Geotechnical Engineering.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/civil/cv12.jpg" alt="Book 5">
+                <h3>Electrical and mechanical systems</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/THE CIVIL ENGINEERING HANDBOOK.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/civil/cv4.jpg" alt="Book 5">
+                <h3>Building material and construction</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Building Materials by S.K Duggal.pdf')">Download</button>
+            </div>
+
+            <div class="book">
+                <img src="images/books/civil/cv10.jpg" alt="Book 5">
+                <h3>Green building and services</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/UNIT-VI.pdf')">Download</button>
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/civil/cv14.jpg" alt="Book 5">
+                <h3>Reinforced concrete design</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/28_02_2023_1367714811.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv13.jpg" alt="Book 5">
+                <h3>Advanced construction technology</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/4.........LECTURES-NOTES-ON-ACTE.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv5.jpg" alt="Book 5">
+                <h3>Environment & irrigation engineering drawing</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/53aa9dcad1dce.pdf')">Download</button>
+            </div>
+
+            
+<div class="book">
+                <img src="images/books/civil/cv8.jpg" alt="Book 5">
+                <h3>Water supply & waste water enginnering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/SM_5th-Sem_Civil_Water-Supply-Waste-Water-Engineering.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/civil/cv15.jpg" alt="Book 5">
+                <h3>Highway airport & railway engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Railway,Airport,DockHarbourTunnelling.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/civil/cv16.jpg" alt="Book 5">
+                <h3>Computer application in civil engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/computer applications in civil engg.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv23.jpg" alt="Book 5">
+                <h3>Repair and rehabilitation of buildings</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/handbook-rrs.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv6.jpg" alt="Book 5">
+                <h3>Earthquake resistant building construction</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Earthquake Resistant Design of Structures.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/civil/cv7.jpg" alt="Book 5">
+                <h3>Construction Management Accounts & Entrepreneurship devlopment</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/civil/Construction management for industrial projects _ a modular guide for project managers ( PDFDrive ).pdf')">Download</button>
+            </div>
+
+    </div>
+  </div>
+
+
+
+
+<!--mechnical-->
+  <div id="mech" class="book-section">
+    <div class="book-grid">
+     <div class="book">
+                <img src="images/books/mech/mech21.jpg" alt="Book 5">
+                <h3>Applied Mechanics</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/mech_books/Applied Mechanics.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/mech/mech6.jpg" alt="Book 7">
+                <h3>Thermodynamics </h3>
+              <button onclick="downloadBook('PDF/book_pdf/mech_books/Thermodynamics by PK Nag.pdf')">Download</button>   
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/mech/mech.jpg" alt="Book 11">
+                <h3>Machine Design</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/05403dep-notice_11042020.pdf')">Download</button>
+            </div>
+
+            <div class="book">
+                <img src="images/books/mech/mech1.jpg" alt="Book 11">
+                <h3>Employability Skills</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Employability_Skills_NSQF_1st_sem_Final_English.pdf')">Download</button>
+            </div>
+
+
+
+             <div class="book">
+                <img src="images/books/mech/mech9.jpg" alt="Book 11">
+                <h3> Strength Of Material</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/EJLcAILpLN.pdf')">Download</button>
+            </div>
+
+
+
+             <div class="book">
+                <img src="images/books/mech/mech5.jpg" alt="Book 11">
+                <h3>Production Technology </h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/sample_8073.pdf')">Download</button>
+            </div>
+
+
+             
+
+<div class="book">
+                <img src="images/books/mech/mech18.jpg" alt="Book 11">
+                <h3>Dynamics Of Machine </h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/12101dep-notice_04242021.pdf')">Download</button>
+            </div>
+
+
+
+
+  <div class="book">
+                <img src="images/books/mech/mech2.jpg" alt="Book 9">
+                <h3>Material Science & Metallurgy</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/mech_books/Metallurgy & Material Science.pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/mech/mech3.jpg" alt="Book 10">
+                <h3>Workshop Technology</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/mech_books/Workshop Technology - I (1).pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/mech/mech4.jpg" alt="Book 11">
+                <h3>Automobile Engineering</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/SAU1401.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/mech/mech22.jpg" alt="Book 11">
+                <h3> Hydraulic Digital Metrology</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Fluid Mechanics & Hydraulic Digital Material.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/mech/mech19.jpg" alt="Book 11">
+                <h3>Instrumentation & Control </h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/INSTRUMENTATION ENGINEERING.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/mech/mech20.jpg" alt="Book 11">
+                <h3> Maintenance Engineering</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/lecture1430512365.pdf')">Download</button>
+            </div>
+
+
+<div class="book">
+                <img src="images/books/mech/mech13.jpg" alt="Book 6">
+                <h3> Applied Thermal Engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/mech_books/Thermal Engineering.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/mech/mecg14.jpg" alt="Book 11">
+                <h3>CNC Machines & Automation</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/ECONTENTS-OF-CNC.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/mech/mech15.jpg" alt="Book 11">
+                <h3>Production Management</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Production-Management.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/mech/mech10.jpg" alt="Book 11">
+                <h3>Power Plant Engineering</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Power Plant Engineering-1.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/mech/mech11.jpg" alt="Book 11">
+                <h3>Refrigeration And Air Conditioning</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Refrigeration-and-Air-Conditioning-by-Ramesh-Chandra-Arora.pdf')">Download</button>
+            </div>
+
+             <div class="book">
+                <img src="images/books/mech/mech12.jpg" alt="Book 11">
+                <h3>Non Conventional Energy Resources</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/Non Conventional Energy Resources by Shobh Nath Singh (z-lib.org).pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/mech/mech16.jpg" alt="Book 8">
+                <h3>Basic Electrical & Electronics Technology </h3>
+                 <button onclick="downloadBook('PDF/book_pdf/mech_books/SEEA1101.pdf')">Download</button> 
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/mech/mech17.jpg" alt="Book 11">
+                <h3> Enterpreneurship Development And Management</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/mech_books/DIP-EE-6TH SEM-EDM.pdf')">Download</button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+  <!--electrical branch-->
+  <div id="elec" class="book-section">
+    <div class="book-grid">
+ <div class="book">
+                <img src="images/books/electrical/el20.jpg" alt="Book 12">
+                <h3>Electrical Circuits</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/_Charles Alexander, Matthew Sadiku-Fundamentals of Electric Circuits-McGraw-Hill Science_Engineering_Math (2012).pdf')">Download</button>  
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/electrical/el16.jpg" alt="Book 12">
+                <h3>Substation</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/6_protection.pdf')">Download</button>  
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electrical/el15.jpg" alt="Book 12">
+                <h3>AC machine</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Electrical-Machine-I-Book-3.pdf')">Download</button>  
+            </div>
+
+ <div class="book">
+                <img src="images/books/electrical/el17.jpg" alt="Book 12">
+                <h3>Employability Skill</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/ES_StudentWB_2ndYearW-NEW.pdf')">Download</button>  
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/electrical/el19.jpg" alt="Book 12">
+                <h3>Energy management</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/BSR_Energy_Management_Handbook.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electrical/el18.jpg" alt="Book 10">
+                <h3>Dc machines & transfer</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electrical/DC-Machines-Transformers.pdf')">Download</button>
+            </div>
+
+  <div class="book">
+                <img src="images/books/electrical/el1.jpg" alt="Book 5">
+                <h3>Fundamental of electrical engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electrical/38-Fundamentals of Electrical Engineering By Thaddeus A Roppel and Charles A Gross.pdf')">Download</button>
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electrical/el21.jpg" alt="Book 7">
+                <h3>Electronic device and circuit</h3>
+              <button onclick="downloadBook('PDF/book_pdf/electrical/3 EDC.pdf')">Download</button>   
+            </div>
+
+
+              <div class="book">
+                <img src="images/books/electrical/el2.jpg" alt="Book 8">
+                <h3>Electrical measurement instrument</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electrical/emi_lec_note_1645096304.pdf')">Download</button> 
+            </div>
+
+
+
+  <div class="book">
+                <img src="images/books/electrical/el3.jpg" alt="Book 9">
+                <h3>Electrical workshop practice</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electrical/electrical workshop practice .pdf')">Download</button>
+            </div>
+
+
+            
+
+            <div class="book">
+                <img src="images/books/electrical/el4.jpg" alt="Book 11">
+                <h3>Genration transmission  and distribution</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/electrical/4th-Sem_Elect_Generation-Transmission-Distribution_SM.pdf')">Download</button>
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electrical/el5.jpg" alt="Book 12">
+                <h3>Digital electronics and microprocessor</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/lres-125.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electrical/el6.jpg" alt="Book 12">
+                <h3>Electrical engineering and design drawing</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Handbook of Electrical Design Details _ PDFDrive _.pdf')">Download</button>  
+            </div>
+
+            <div class="book">
+                <img src="images/books/electrical/el22.jpg" alt="Book 12">
+                <h3>Non Conventional Energy Sources</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Non-Conventional Energy Sources.pdf')">Download</button>  
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electrical/el8.jpg" alt="Book 12">
+                <h3>SCADA ,PLC and Microprocessor</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/PLC-Microcontroller.pdf')">Download</button>  
+            </div>
+
+            <div class="book">
+                <img src="images/books/electrical/el9.jpg" alt="Book 12">
+                <h3>Utilization Of Electrical Engineering</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Industrial and AlliedElectrical Sysrems digital notes.pdf')">Download</button>  
+            </div>
+
+
+
+            <div class="book">
+                <img src="images/books/electrical/el10.jpg" alt="Book 12">
+                <h3>Entrepreneurship development</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/entrepreneurship development.pdf')">Download</button>  
+            </div>
+
+
+           
+
+            <div class="book">
+                <img src="images/books/electrical/el11.jpg" alt="Book 12">
+                <h3>Industrial electronics and cantrol drives</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Electrical Drives and Controls_0.pdf')">Download</button>  
+            </div>
+
+
+
+
+ <div class="book">
+                <img src="images/books/electrical/el7.jpg" alt="Book 12">
+                <h3>Estimating And Casting In Electrical Engineering</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/Electrical Estimating and Costing digital notes.pdf')">Download</button>  
+            </div>
+
+
+           
+            <div class="book">
+                <img src="images/books/electrical/el12.jpg" alt="Book 12">
+                <h3>Application Of Computer Software In Electrical Engineering</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/27_01_2024_127140255.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electrical/el13.jpg" alt="Book 6">
+                <h3>Electrical and electronics engineering meterials</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electrical/EEM_3_Electrical.pdf')">Download</button>
+            </div>
+           
+
+
+            <div class="book">
+                <img src="images/books/electrical/el14.jpg" alt="Book 12">
+                <h3>Installation and maintenance of electrical equipments</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electrical/n6524fa6b8c0bd.pdf')">Download</button>  
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+  <!--electronic branch-->
+  <div id="electro" class="book-section">
+    <div class="book-grid">
+      <div class="book">
+                <img src="images/books/electronic/elx.jpg" alt="Book 5">
+                <h3>Analog Electronics</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electronic/Analog.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/electronic/elx1.jpg" alt="Book 6">
+                <h3>Digital Electronic</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electronic/Digital Electronic.pdf')">Download</button>
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electronic/elx2.jpg" alt="Book 12">
+                <h3>Electronic Circuits</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/Tooley_Electronic_Circuits_-_Fundamentals_and_ApBookZZ.org_.pdf')">Download</button>  
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/electronic/elx3.jpg" alt="Book 12">
+                <h3>RF Communication</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/rfcommsystem_prezo1.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electronic/elx18.jpg" alt="Book 12">
+                <h3>Employability Skills</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/EmployabilitNew.pdf')">Download</button>  
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx4.jpg" alt="Book 12">
+                <h3>Mobile Communication</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/lecture1428730613.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electronic/elx5.jpg" alt="Book 7">
+                <h3>Basics Of C Programming</h3>
+              <button onclick="downloadBook('PDF/book_pdf/electronic/CP.pdf')">Download</button>   
+            </div>
+
+
+              <div class="book">
+                <img src="images/books/electronic/elx6.jpg" alt="Book 8">
+                <h3>Electronic Measuring Instruments</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electronic/lecture1429540701.pdf')">Download</button> 
+            </div>
+
+
+
+  <div class="book">
+                <img src="images/books/electronic/elx7.jpg" alt="Book 9">
+                <h3>Communication Engineering</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electronic/L-G-0000579697-0002359930.pdf')">Download</button>
+            </div>
+
+<div class="book">
+     <img src="images/books/electronic/elx8.jpg" alt="Book 12">
+                <h3>Optical Fiber Communication</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/FIBER OPTICAL COMMUNICATIONS.pdf')">Download</button>  
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/electronic/elx9.jpg" alt="Book 12">
+                <h3>PLC And Its Applications</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/PLC Systems.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electronic/elx10.jpg" alt="Book 12">
+                <h3>Control And Instrumentation</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/Instrumentation & Control Systems 3rd Ed.pdf')">Download</button>  
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx19.jpg" alt="Book 11">
+                <h3> Electronics Measuring Instruments</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/electronic/lecture1429540701.pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx11.jpg" alt="Book 12">
+                <h3>Network Filters And Transmission Lines</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/NETWORK ANALYSIS &TRANSMISSION LINES.pdf')">Download</button>  
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx12.jpg" alt="Book 12">
+                <h3>Signal Sensing And Conditioning</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/0471332321.pdf')">Download</button>  
+            </div>
+
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx13.jpg" alt="Book 12">
+                <h3>Microprocessor And Its Applications</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/Microprocessors-and-Microcontrollers.pdf')">Download</button>  
+            </div>
+
+
+<div class="book">
+                <img src="images/books/electronic/elx14.jpg" alt="Book 12">
+                <h3>Microcontrollers And Embedded Systems</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/SEIA1504.pdf')">Download</button>  
+            </div>
+
+
+
+            <div class="book">
+                <img src="images/books/electronic/elx15.jpg" alt="Book 12">
+                <h3>Entrepreneurship Development And Management</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/DIP-EE-6TH SEM-EDM (1).pdf')">Download</button>  
+            </div>
+
+
+              <div class="book">
+                <img src="images/books/electronic/elx16.jpg" alt="Book 12">
+                <h3>Electronics Applications In Industry</h3>
+                <button onclick="downloadBook('PDF/book_pdf/electronic/lecture1423726156.pdf')">Download</button>  
+            </div>
+
+
+ <div class="book">
+                <img src="images/books/electronic/elx17.jpg" alt="Book 10">
+                <h3>Basics OF Electrical Engineering And Machinery  </h3>
+                 <button onclick="downloadBook('PDF/book_pdf/electronic/SEEA1101.pdf')">Download</button>
+            </div>
+ 
+</div>
+    </div>
+
+
+
+
+
+
+<!--pharmacy-->
+  <div id="pharma" class="book-section">
+    <div class="book-grid">
+      <div class="book">
+                <img src="images/books/pharmacy/ph8.jpg" alt="Book 5">
+                <h3>Pharmaceutics</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/pharmacy/PHARMACEUTICS_SG.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/pharmacy/ph1.jpg" alt="Book 6">
+                <h3>Pharmacognosy</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/pharmacy/Pharmacognosy.pdf')">Download</button>
+            </div>
+
+<div class="book">
+                <img src="images/books/pharmacy/ph3.jpg" alt="Book 7">
+                <h3>Social Pharmacy</h3>
+              <button onclick="downloadBook('PDF/book_pdf/pharmacy/INTRODUCTION-TO-SOCIAL-PHARMACY.pdf')">Download</button>   
+            </div>
+   
+
+  <div class="book">
+                <img src="images/books/pharmacy/ph9.jpg" alt="Book 9">
+                <h3>Pharmacology</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/pharmacy/200104466.pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/pharmacy/ph2.jpg" alt="Book 10">
+                <h3>Biochemistry</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/pharmacy/biochemistry_by_satynarayan_4e.pdf')">Download</button>
+            </div>
+
+
+            <div class="book">
+                <img src="images/books/pharmacy/ph4.jpg" alt="Book 11">
+                <h3>Law and Ethics</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/pharmacy/Paper-6-New.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/pharmacy/ph7.jpg" alt="Book 11">
+                <h3>Community pharmacy and Management</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/pharmacy/Community Pharmacy and Management Book.pdf')">Download</button>
+            </div>
+
+
+             <div class="book">
+                <img src="images/books/pharmacy/ph6.jpg" alt="Book 11">
+                <h3>Hospital and Clinical Pharmacy</h3>
+                  <button onclick="downloadBook('PDF/book_pdf/pharmacy/Hospital and Clinical Pharmacy.pdf')">Download</button>
+            </div>
+
+ <div class="book">
+                <img src="images/books/pharmacy/ph5.jpg" alt="Book 8">
+                <h3>Human Anatomy and physiology</h3>
+                 <button onclick="downloadBook('PDF/book_pdf/pharmacy/Anatomy-physiology_Pharma_Study_Hub.pdf')">Download</button> 
+            </div>
+    
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Add this in <head> --> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+
+  <div style="background: #111; color: #fff; padding: 40px 0; font-family: 'Segoe UI', sans-serif;">   
+    <div style="max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between;">      
+
+      <!-- About -->     
+      <div style="flex: 1 1 250px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">About Us</h3>       
+        <p style="line-height: 1.6;">"We are a group of passionate college students who believe in learning beyond the classroom. Together, we explore new ideas, share knowledge, and grow as a team. Our journey is about more than academics—it’s about creativity, friendship, and building a future full of possibilities. Through this audiobook/videobook, we invite you to join us, listen to our stories, and be part of the experiences that shape who we are."</p>     
+      </div>      
+
+      <!-- Links -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Quick Links</h3>       
+        <ul style="list-style: none; padding: 0;">       
+          <li><a href="book.html" style="color: #bbb; text-decoration: none;">Books</a></li>         
+          <li><a href="notes.html" style="color: #bbb; text-decoration: none;">Notes</a></li>         
+          <li><a href="videos.html" style="color: #bbb; text-decoration: none;">Videos</a></li>         
+          <li><a href="audios.html" style="color: #bbb; text-decoration: none;">Audios</a></li>         
+          <li><a href="faculty.html" style="color: #bbb; text-decoration: none;">Brochure</a></li>  
+           <li><a href="publisher.html" style="color: #bbb; text-decoration: none;">Reach us</a></li>        
+          <li><a href="contact.html" style="color: #bbb; text-decoration: none;">Contact</a></li>         
+        </ul>     
+      </div>      
+
+      <!-- Social + Aesthetic -->     
+      <div style="flex: 1 1 150px; margin: 20px;">       
+        <h3 style="margin-bottom: 15px;">Follow Us</h3>       
+
+        <!-- WhatsApp -->  
+        <p style="margin: 5px 0;">
+          <a href="https://whatsapp.com/channel/0029Vb5x3FL1NCraVeo6Zr3t" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Channel
+          </a>
+        </p>  
+
+        <!-- Instagram -->  
+        <p style="margin: 5px 0;">
+          <a href="https://www.instagram.com/govermentpolytechnicnainital/?igsh=MXBldjRzeWhxcGJpdQ%3D%3D#" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-instagram" style="margin-right: 8px;"></i> @gpnainital_1975
+          </a>
+        </p>  
+
+        <!-- Twitter -->  
+        <p style="margin: 5px 0;">
+          <a href="https://twitter.com/gpnainital_" target="_blank" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fab fa-twitter" style="margin-right: 8px;"></i> @gpnainital_
+          </a>
+        </p>  
+
+        <!-- Email -->  
+        <p style="margin: 5px 0;">
+          <a href="mailto:govermentpolytechnicnainital@gmail.com" style="color: #bbb; text-decoration: none; font-size: 1.1rem;">
+            <i class="fas fa-envelope" style="margin-right: 8px;"></i> govermentpolytechnicnainital@gmail.com
+          </a>
+        </p>  
+
+      </div>            
+    </div>   
+  </div>    
+
+  <!-- Footer -->    
+  <footer style="text-align: center;  border-top: 1px solid #f4f5fb; ">     
+    <p>&copy; 2025 Digital Audio Video Book  | Government Polytechnic Nainital</p>   
+  </footer>  
+
+  <script>
+    function showBranch(branch) {
+      document.querySelectorAll('.book-section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(branch).style.display = 'block';
+    }
+    function downloadBook(pdfLink) {
+      let a = document.createElement('a');
+      a.href = pdfLink;
+      a.download = pdfLink.split('/').pop();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert("Downloaded Successfully ✅");
+    }
+    // Default open IT
+    showBranch('it');
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+ 
